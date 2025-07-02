@@ -67,15 +67,15 @@ export default defineEventHandler(async (event) => {
       FROM product_versions pv
       WHERE pv.product_id = ?
       ORDER BY pv.created_at DESC
-    `, [productId]);
+    `, [productId]) as Record<string, unknown>[];
 
     return {
       success: true,
       data: {
         ...product,
-        versions: versions.map((v: Record<string, unknown>) => ({
+        versions: versions.map((v) => ({
           ...v,
-          phases: v.phases ? JSON.parse(v.phases) : []
+          phases: v.phases && typeof v.phases === 'string' ? JSON.parse(v.phases) : []
         }))
       }
     };

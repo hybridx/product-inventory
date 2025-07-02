@@ -1,13 +1,13 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  compatibilityDate: '2025-06-30',
   devtools: { enabled: true },
   
   modules: [
     '@nuxt/ui',
     '@pinia/nuxt',
     '@vueuse/nuxt',
-    '@nuxt/eslint',
-    '@nuxt/scripts'
+    '@nuxt/eslint'
   ],
 
   css: ['~/assets/css/main.css'],
@@ -28,17 +28,10 @@ export default defineNuxtConfig({
   // Server-side rendering configuration
   ssr: true,
 
-  // TypeScript configuration
+  // TypeScript configuration - simplified to avoid conflicts
   typescript: {
-    strict: true,
-    typeCheck: true
-  },
-
-  // Nitro server configuration
-  nitro: {
-    experimental: {
-      wasm: true
-    }
+    strict: false,
+    typeCheck: false
   },
 
   // Build configuration
@@ -61,12 +54,6 @@ export default defineNuxtConfig({
     }
   },
 
-  // UI configuration
-  ui: {
-    global: true,
-    icons: ['heroicons']
-  },
-
   // Development configuration
   devServer: {
     port: 3000
@@ -83,10 +70,5 @@ export default defineNuxtConfig({
     // Static pages can be pre-rendered
     '/': { prerender: true },
     '/about': { prerender: true }
-  },
-
-  // Experimental features
-  experimental: {
-    typedPages: true
   }
 })

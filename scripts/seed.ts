@@ -8,12 +8,22 @@ import { UserRole, Permission, ProductTier, ProductStatus, PhaseStatus } from '.
 console.log('🌱 Seeding database with sample data...');
 
 try {
+  // Clean up existing data in the correct order (respecting foreign key constraints)
+  console.log('🧹 Cleaning existing data...');
+  dbService.execute('DELETE FROM activities');
+  dbService.execute('DELETE FROM lifecycle_phases');
+  dbService.execute('DELETE FROM product_versions');
+  dbService.execute('DELETE FROM products');
+  dbService.execute('DELETE FROM product_suites');
+  dbService.execute('DELETE FROM product_groups');
+  dbService.execute('DELETE FROM users');
+  
   // Create admin user
   const adminId = uuidv4();
   const hashedPassword = await bcrypt.hash('admin123', 10);
   
   dbService.execute(`
-    INSERT OR REPLACE INTO users (id, email, name, password_hash, role, permissions, is_active)
+    INSERT INTO users (id, email, name, password_hash, role, permissions, is_active)
     VALUES (?, ?, ?, ?, ?, ?, ?)
   `, [
     adminId,
@@ -30,7 +40,7 @@ try {
   const pmPassword = await bcrypt.hash('pm123', 10);
   
   dbService.execute(`
-    INSERT OR REPLACE INTO users (id, email, name, password_hash, role, permissions, is_active)
+    INSERT INTO users (id, email, name, password_hash, role, permissions, is_active)
     VALUES (?, ?, ?, ?, ?, ?, ?)
   `, [
     pmId,
@@ -47,12 +57,12 @@ try {
   const group2Id = uuidv4();
   
   dbService.execute(`
-    INSERT OR REPLACE INTO product_groups (id, name, description, type)
+    INSERT INTO product_groups (id, name, description, type)
     VALUES (?, ?, ?, ?)
   `, [group1Id, 'Core Infrastructure', 'Core Red Hat infrastructure products', 'public']);
   
   dbService.execute(`
-    INSERT OR REPLACE INTO product_groups (id, name, description, type)
+    INSERT INTO product_groups (id, name, description, type)
     VALUES (?, ?, ?, ?)
   `, [group2Id, 'Application Services', 'Application development and integration services', 'public']);
 
@@ -61,12 +71,12 @@ try {
   const suite2Id = uuidv4();
   
   dbService.execute(`
-    INSERT OR REPLACE INTO product_suites (id, name, description)
+    INSERT INTO product_suites (id, name, description)
     VALUES (?, ?, ?)
   `, [suite1Id, 'OpenShift Platform', 'Complete container platform suite']);
   
   dbService.execute(`
-    INSERT OR REPLACE INTO product_suites (id, name, description)
+    INSERT INTO product_suites (id, name, description)
     VALUES (?, ?, ?)
   `, [suite2Id, 'Middleware Suite', 'Enterprise middleware and integration']);
 
@@ -110,7 +120,7 @@ try {
 
   for (const product of products) {
     dbService.execute(`
-      INSERT OR REPLACE INTO products (id, name, description, tier, group_id, suite_id, status, created_by)
+      INSERT INTO products (id, name, description, tier, group_id, suite_id, status, created_by)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `, [
       product.id,
@@ -140,7 +150,7 @@ try {
       endOfLifeDate.setFullYear(endOfLifeDate.getFullYear() + 3);
 
       dbService.execute(`
-        INSERT OR REPLACE INTO product_versions (id, product_id, version, release_date, end_of_life_date, is_hypothetical)
+        INSERT INTO product_versions (id, product_id, version, release_date, end_of_life_date, is_hypothetical)
         VALUES (?, ?, ?, ?, ?, ?)
       `, [
         versionId,
@@ -193,7 +203,7 @@ try {
         }
 
         dbService.execute(`
-          INSERT OR REPLACE INTO lifecycle_phases (id, version_id, name, start_date, end_date, status, color, phase_order)
+          INSERT INTO lifecycle_phases (id, version_id, name, start_date, end_date, status, color, phase_order)
           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         `, [
           phaseId,

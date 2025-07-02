@@ -120,11 +120,11 @@
   }
 
   .admin-sidebar-link {
-    @apply text-gray-300 hover:text-white hover:bg-gray-800 group flex items-center px-4 py-2 text-sm font-medium rounded-md transition-colors;
+    @apply text-gray-300 hover:text-white hover:bg-gray-800 flex items-center px-4 py-2 text-sm font-medium rounded-md transition-colors;
   }
 
   .admin-sidebar-link-active {
-    @apply text-white bg-gray-800 group flex items-center px-4 py-2 text-sm font-medium rounded-md;
+    @apply text-white bg-gray-800 flex items-center px-4 py-2 text-sm font-medium rounded-md;
   }
 
   /* Table styles */

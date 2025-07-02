@@ -1,17 +1,16 @@
 import { dbService } from '~/server/db';
 import { verifyPassword, generateToken, userToAuthUser } from '~/server/utils/auth';
+import { createSuccessResponse, handleServiceError, validateRequired, validateEmail } from '~/server/utils/response';
 import type { LoginCredentials, Permission, UserRole } from '~/types';
 
 export default defineEventHandler(async (event) => {
   try {
     const body = await readBody<LoginCredentials>(event);
     
-    if (!body.email || !body.password) {
-      throw createError({
-        statusCode: 400,
-        statusMessage: 'Email and password are required'
-      });
-    }
+    // DRY validation
+    validateRequired(body.email, 'Email');
+    validateRequired(body.password, 'Password');
+    validateEmail(body.email);
 
     // Find user by email
     const dbUser = dbService.queryOne<{
@@ -78,23 +77,8 @@ export default defineEventHandler(async (event) => {
       getHeaders(event)['x-forwarded-for'] || getHeaders(event)['x-real-ip'] || 'unknown'
     ]);
 
-    return {
-      success: true,
-      data: {
-        token,
-        user: authUser
-      }
-    };
+    return createSuccessResponse({ token, user: authUser });
   } catch (error: unknown) {
-    console.error('Login error:', error);
-    
-    if (error && typeof error === 'object' && 'statusCode' in error) {
-      throw error;
-    }
-    
-    throw createError({
-      statusCode: 500,
-      statusMessage: 'Internal server error'
-    });
+    handleServiceError(error, 'User login');
   }
 }); 
