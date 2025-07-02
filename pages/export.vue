@@ -109,11 +109,11 @@
           <!-- Generate Button -->
           <div class="pt-4">
             <UButton 
-              @click="generateExport" 
-              :loading="exporting"
+              :loading="exporting" 
               size="lg"
               class="w-full"
               icon="heroicons:arrow-down-tray"
+              @click="generateExport"
             >
               Generate Export
             </UButton>
@@ -158,10 +158,10 @@
               </UBadge>
               <UButton 
                 v-if="export_.status === 'completed'"
-                @click="downloadExport(export_)"
                 variant="ghost"
                 size="sm"
                 icon="heroicons:arrow-down-tray"
+                @click="downloadExport(export_)"
               />
             </div>
           </div>
@@ -315,12 +315,12 @@ function getFormatIcon(format: string) {
   return icons[format as keyof typeof icons] || 'heroicons:document'
 }
 
-function getStatusColor(status: string) {
+function getStatusColor(status: string): 'yellow' | 'blue' | 'green' | 'red' | 'gray' {
   const colors = {
-    pending: 'yellow',
-    processing: 'blue',
-    completed: 'green',
-    failed: 'red'
+    pending: 'yellow' as const,
+    processing: 'blue' as const,
+    completed: 'green' as const,
+    failed: 'red' as const
   }
   return colors[status as keyof typeof colors] || 'gray'
 }
@@ -361,12 +361,36 @@ async function generateExport() {
   }
 }
 
-function downloadExport(export_: any) {
+interface ExportItem {
+  id: string
+  type: string
+  format: string
+  status: string
+  created_at: string
+  downloadUrl?: string
+}
+
+function downloadExport(export_: ExportItem) {
   // Mock download - would trigger actual file download
   console.log('Downloading export:', export_.id)
 }
 
-function runQuickExport(quickExport: any) {
+interface QuickExportConfig {
+  id: string
+  title: string
+  description: string
+  icon: string
+  config: {
+    type: string
+    format: string
+    dateRange?: string
+    filters?: {
+      statuses?: string[]
+    }
+  }
+}
+
+function runQuickExport(quickExport: QuickExportConfig) {
   Object.assign(exportConfig.value, quickExport.config)
   generateExport()
 }

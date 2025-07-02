@@ -97,7 +97,7 @@
         <div class="space-y-4">
           <div v-for="status in productStatuses" :key="status.name" class="flex items-center justify-between">
             <div class="flex items-center">
-              <div :class="getStatusClass(status.name)" class="w-3 h-3 rounded-full mr-3"></div>
+              <div :class="getStatusClass(status.name)" class="w-3 h-3 rounded-full mr-3"/>
               <span class="text-sm font-medium text-gray-900">{{ status.label }}</span>
             </div>
             <span class="text-sm text-gray-600">{{ status.count }}</span>

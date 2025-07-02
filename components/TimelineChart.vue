@@ -25,7 +25,7 @@
             <span class="text-xs font-mono bg-white px-2 py-1 rounded border">
               v{{ version }}
             </span>
-            <div class="flex-1 bg-gradient-to-r from-blue-200 to-green-200 h-2 rounded-full"></div>
+            <div class="flex-1 bg-gradient-to-r from-blue-200 to-green-200 h-2 rounded-full"/>
             <span class="text-xs text-gray-500">2024-2027</span>
           </div>
         </div>

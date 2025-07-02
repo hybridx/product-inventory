@@ -72,7 +72,7 @@ export default defineEventHandler(async (event) => {
     return {
       success: true,
       data: {
-        ...product,
+        ...product as Record<string, unknown>,
         versions: versions.map((v) => ({
           ...v,
           phases: v.phases && typeof v.phases === 'string' ? JSON.parse(v.phases) : []

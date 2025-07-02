@@ -50,7 +50,7 @@
           />
         </div>
         <div class="flex items-end">
-          <UButton @click="applyFilters" variant="solid" class="w-full">
+          <UButton variant="solid" class="w-full" @click="applyFilters">
             Apply Filters
           </UButton>
         </div>
@@ -92,10 +92,10 @@
         <!-- Loading State -->
         <div v-if="loading" class="space-y-4">
           <div v-for="i in 5" :key="i" class="flex items-center space-x-4">
-            <div class="skeleton-avatar"></div>
+            <div class="skeleton-avatar"/>
             <div class="flex-1 space-y-2">
-              <div class="skeleton-text w-3/4"></div>
-              <div class="skeleton-text w-1/2"></div>
+              <div class="skeleton-text w-3/4"/>
+              <div class="skeleton-text w-1/2"/>
             </div>
           </div>
         </div>
@@ -118,7 +118,7 @@
             Try adjusting your filters to see more products.
           </p>
           <div class="mt-6">
-            <UButton @click="clearFilters" variant="outline">
+            <UButton variant="outline" @click="clearFilters">
               Clear Filters
             </UButton>
           </div>

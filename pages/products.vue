@@ -57,7 +57,7 @@
           />
         </div>
         <div class="flex items-end">
-          <UButton @click="loadProducts" :loading="loading" class="w-full">
+          <UButton :loading="loading" class="w-full" @click="loadProducts">
             Apply Filters
           </UButton>
         </div>
@@ -84,10 +84,10 @@
 
       <div v-if="loading" class="space-y-4">
         <div v-for="i in 5" :key="i" class="flex items-center space-x-4 p-4">
-          <div class="skeleton-avatar"></div>
+          <div class="skeleton-avatar"/>
           <div class="flex-1 space-y-2">
-            <div class="skeleton-text w-3/4"></div>
-            <div class="skeleton-text w-1/2"></div>
+            <div class="skeleton-text w-3/4"/>
+            <div class="skeleton-text w-1/2"/>
           </div>
         </div>
       </div>
@@ -156,17 +156,17 @@
           <div class="flex space-x-2">
             <UButton 
               :disabled="!pagination.hasPrev" 
-              @click="changePage(pagination.page - 1)"
               variant="outline"
               size="sm"
+              @click="changePage(pagination.page - 1)"
             >
               Previous
             </UButton>
             <UButton 
               :disabled="!pagination.hasNext" 
-              @click="changePage(pagination.page + 1)"
               variant="outline"
               size="sm"
+              @click="changePage(pagination.page + 1)"
             >
               Next
             </UButton>
@@ -234,12 +234,12 @@ const columns = [
 ]
 
 // Methods
-function getTierColor(tier: string) {
+function getTierColor(tier: string): 'red' | 'orange' | 'yellow' | 'green' | 'gray' {
   const colors = {
-    strategic: 'red',
-    tier_1: 'orange',
-    tier_2: 'yellow',
-    tier_3: 'green'
+    strategic: 'red' as const,
+    tier_1: 'orange' as const,
+    tier_2: 'yellow' as const,
+    tier_3: 'green' as const
   }
   return colors[tier as keyof typeof colors] || 'gray'
 }
@@ -254,12 +254,12 @@ function getTierLabel(tier: string) {
   return labels[tier as keyof typeof labels] || tier
 }
 
-function getStatusColor(status: string) {
+function getStatusColor(status: string): 'green' | 'yellow' | 'red' | 'gray' {
   const colors = {
-    active: 'green',
-    deprecated: 'yellow',
-    end_of_life: 'red',
-    draft: 'gray'
+    active: 'green' as const,
+    deprecated: 'yellow' as const,
+    end_of_life: 'red' as const,
+    draft: 'gray' as const
   }
   return colors[status as keyof typeof colors] || 'gray'
 }
@@ -274,7 +274,16 @@ function getStatusLabel(status: string) {
   return labels[status as keyof typeof labels] || status
 }
 
-function getRowActions(row: any) {
+interface ProductRow {
+  id: string
+  name: string
+  description: string
+  tier: string
+  status: string
+  group_name?: string
+}
+
+function getRowActions(row: ProductRow) {
   return [
     [{
       label: 'View Details',

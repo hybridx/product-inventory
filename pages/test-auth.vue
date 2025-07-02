@@ -17,7 +17,7 @@
           <label class="block text-sm font-medium text-gray-700">Password</label>
           <UInput v-model="loginData.password" type="password" />
         </div>
-        <UButton @click="testLogin" :loading="loginLoading">Test Login</UButton>
+        <UButton :loading="loginLoading" @click="testLogin">Test Login</UButton>
         
         <div v-if="loginResult" class="mt-4 p-4 bg-gray-50 rounded">
           <pre>{{ JSON.stringify(loginResult, null, 2) }}</pre>
@@ -32,7 +32,7 @@
       </template>
       
       <div class="space-y-4">
-        <UButton @click="testProductsAPI" :loading="apiLoading" :disabled="!token">
+        <UButton :loading="apiLoading" :disabled="!token" @click="testProductsAPI">
           Test Products API
         </UButton>
         

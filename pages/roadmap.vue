@@ -63,10 +63,10 @@
       
       <div v-if="loading" class="space-y-4">
         <div v-for="i in 3" :key="i" class="flex items-center space-x-4">
-          <div class="skeleton-avatar"></div>
+          <div class="skeleton-avatar"/>
           <div class="flex-1 space-y-2">
-            <div class="skeleton-text w-3/4"></div>
-            <div class="skeleton-text w-1/2"></div>
+            <div class="skeleton-text w-3/4"/>
+            <div class="skeleton-text w-1/2"/>
           </div>
         </div>
       </div>
@@ -137,7 +137,7 @@
                   <div 
                     class="bg-blue-600 h-2 rounded-full transition-all duration-300"
                     :style="{ width: getLifecycleProgress(version) + '%' }"
-                  ></div>
+                  />
                 </div>
               </div>
             </div>
@@ -162,7 +162,7 @@
             <div 
               class="h-3 w-3 rounded-full"
               :class="getMilestoneColor(milestone.type)"
-            ></div>
+            />
           </div>
           <div class="flex-1 min-w-0">
             <p class="text-sm font-medium text-gray-900">
@@ -226,12 +226,12 @@ const statusOptions = [
 ]
 
 // Methods
-function getTierColor(tier: string) {
+function getTierColor(tier: string): 'red' | 'orange' | 'yellow' | 'green' | 'gray' {
   const colors = {
-    strategic: 'red',
-    tier_1: 'orange',
-    tier_2: 'yellow',
-    tier_3: 'green'
+    strategic: 'red' as const,
+    tier_1: 'orange' as const,
+    tier_2: 'yellow' as const,
+    tier_3: 'green' as const
   }
   return colors[tier as keyof typeof colors] || 'gray'
 }
@@ -254,7 +254,15 @@ function formatDate(dateString: string) {
   })
 }
 
-function getLifecycleProgress(version: any) {
+interface VersionData {
+  id: string
+  version: string
+  release_date: string
+  end_of_life_date: string
+  is_hypothetical: boolean
+}
+
+function getLifecycleProgress(version: VersionData) {
   const now = new Date()
   const release = new Date(version.release_date)
   const endOfLife = new Date(version.end_of_life_date)
